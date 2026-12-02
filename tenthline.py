@@ -16,6 +16,8 @@ import re
 import tkinter as tk
 from tkinter import colorchooser, filedialog, messagebox, simpledialog, ttk
 
+import webbrowser
+
 from PIL import ImageTk
 
 import pdfcore as core
@@ -164,8 +166,11 @@ class App(tk.Tk):
 
         a = tk.Menu(m, tearoff=0)
         m.add_cascade(label="Help", menu=a)
-        a.add_command(label="About", command=lambda: messagebox.showinfo(APP, "Tenth-Line PDF tool\n\nMade by Kibanya G in November of 2026\n\nhttps://github.com/Kimedero/TenthLinePDFTool"))
-                                
+        a.add_command(label="About", command=lambda: messagebox.showinfo(APP, "A tool to assist with tenth-lining Records of Appeal among other documents. It can also add page numbers, rotate and re-order PDFs among other tasks\n\nMade by Kibanya G in November of 2026\n\nThis program is free software, licensed under the MIT License."))
+        a.add_command(
+    label="Find the latest version here", 
+    command=lambda: webbrowser.open_new_tab("https://github.com/Kimedero/TenthLinePDFTool")
+)                      
 
     def _build_ui(self):
         # toolbar
