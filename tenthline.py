@@ -163,8 +163,8 @@ class App(tk.Tk):
         v.add_command(label="Fit width", command=self.fit_width)
 
         a = tk.Menu(m, tearoff=0)
-        m.add_cascade(label="About", menu=a)
-        a.add_command(label="Creator", command=lambda: messagebox.showinfo(APP, "Tenth-Line PDF tool\n\nMade by Kibanya G in November of 2026\n\nhttps://github.com/Kimedero/TenthLinePDFTool"))
+        m.add_cascade(label="Help", menu=a)
+        a.add_command(label="About", command=lambda: messagebox.showinfo(APP, "Tenth-Line PDF tool\n\nMade by Kibanya G in November of 2026\n\nhttps://github.com/Kimedero/TenthLinePDFTool"))
                                 
 
     def _build_ui(self):
