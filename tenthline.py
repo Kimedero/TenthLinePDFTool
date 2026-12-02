@@ -22,12 +22,13 @@ from PIL import ImageTk
 
 import pdfcore as core
 
-APP = "Tenth-Line PDF"
+APP = "Tenth-Line PDF Tool"
 PAD = 12            # blank border around the page on screen (pixels)
 GRAB = 9            # pixel radius for grabbing a line end
 SHIFT, CTRL = 0x0001, 0x0004
 SEL_COLOR = "#1e90ff"
 
+version = "1.0.0"
 
 class ScrollFrame(ttk.Frame):
     """A frame whose contents scroll up and down. The scrollbar only appears
@@ -166,11 +167,8 @@ class App(tk.Tk):
 
         a = tk.Menu(m, tearoff=0)
         m.add_cascade(label="Help", menu=a)
-        a.add_command(label="About", command=lambda: messagebox.showinfo(APP, "A tool to assist with tenth-lining Records of Appeal among other documents. It can also add page numbers, rotate and re-order PDFs among other tasks\n\nMade by Kibanya G in November of 2026\n\nThis program is free software, licensed under the MIT License."))
-        a.add_command(
-    label="Find the latest version here", 
-    command=lambda: webbrowser.open_new_tab("https://github.com/Kimedero/TenthLinePDFTool")
-)                      
+        a.add_command(label="About", command=lambda: messagebox.showinfo(APP, f"A tool to assist with tenth-lining Records of Appeal among other documents. It can also add page numbers, rotate and re-order PDFs among other tasks\n\nMade by Kibanya G in November of 2026\n\nVersion: {version}\n\nThis program is free software, licensed under the MIT License."))
+        a.add_command(label="Find the latest version here", command=lambda: webbrowser.open_new_tab("https://github.com/Kimedero/TenthLinePDFTool"))                      
 
     def _build_ui(self):
         # toolbar
